@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-steadyprint",
+  "version": "0.1.0",
+  "description": "n8n node for Steadyprint: HTML to PDF, PDF/A, accessible PDF/UA, and Factur-X, ZUGFeRD and XRechnung e-invoices",
+  "keywords": [
+    "n8n-community-node-package",
+    "html-to-pdf",
+    "pdf",
+    "pdf-a",
+    "pdf-ua",
+    "factur-x",
+    "zugferd",
+    "xrechnung",
+    "e-invoice"
+  ],
+  "homepage": "https://steadyprint.eu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steadyprint/n8n-nodes-steadyprint.git"
+  },
+  "bugs": "https://github.com/steadyprint/n8n-nodes-steadyprint/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Bredholt Steadyprint",
+    "email": "support@steadyprint.eu"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/SteadyprintApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Steadyprint/Steadyprint.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.5",
+    "@types/node": "^22.0.0",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

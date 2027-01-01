@@ -1,0 +1,27 @@
+{
+	"node": "n8n-nodes-steadyprint.steadyprint",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Finance & Accounting"],
+	"alias": [
+		"HTML to PDF",
+		"PDF",
+		"PDF/A",
+		"PDF/UA",
+		"Invoice",
+		"E-Invoice",
+		"Factur-X",
+		"ZUGFeRD",
+		"XRechnung"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/steadyprint/n8n-nodes-steadyprint?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/steadyprint/n8n-nodes-steadyprint?tab=readme-ov-file" }
+		]
+	}
+}

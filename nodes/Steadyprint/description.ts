@@ -1,0 +1,187 @@
+import type { INodeProperties } from 'n8n-workflow';
+
+/** A document that is either written in a parameter or a file of the item, such as the HTML or the XML. */
+function source(
+	title: string,
+	name: string,
+	placeholder: string,
+	description: string,
+	operations: string[],
+): INodeProperties[] {
+	return [
+		{
+			displayName: `${title} Source`,
+			name: `${name}Source`,
+			type: 'options',
+			noDataExpression: true,
+			options: [
+				{ name: 'File', value: 'file', description: 'A file of the input item' },
+				{ name: 'Text', value: 'text', description: 'Text, such as an expression' },
+			],
+			default: 'text',
+			description: `Where the ${title} comes from`,
+			displayOptions: { show: { operation: operations } },
+		},
+		{
+			displayName: title,
+			name,
+			type: 'string',
+			typeOptions: { rows: 6 },
+			required: true,
+			default: '',
+			placeholder,
+			description,
+			displayOptions: { show: { operation: operations, [`${name}Source`]: ['text'] } },
+		},
+		{
+			displayName: `${title} Input Data Field Name`,
+			name: `${name}BinaryPropertyName`,
+			type: 'string',
+			required: true,
+			default: 'data',
+			hint: `The name of the input field containing the ${title} file`,
+			description: `The name of the binary field of the input item that holds the ${title} file`,
+			displayOptions: { show: { operation: operations, [`${name}Source`]: ['file'] } },
+		},
+	];
+}
+
+export const properties: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		options: [
+			{
+				name: 'Create Accessible PDF',
+				value: 'createAccessiblePdf',
+				description: 'Turn HTML into PDF/UA, and say what the HTML lacks for it',
+				action: 'Create accessible PDF from HTML',
+			},
+			{
+				name: 'Create E-Invoice',
+				value: 'createInvoice',
+				description: 'Turn HTML and XML into a Factur-X, ZUGFeRD or XRechnung file',
+				action: 'Create electronic invoice from HTML and XML',
+			},
+			{
+				name: 'Create PDF',
+				value: 'createPdf',
+				description: 'Turn HTML into an ordinary PDF, or into PDF/A for archives',
+				action: 'Create PDF from HTML',
+			},
+		],
+		default: 'createPdf',
+	},
+	...source(
+		'HTML',
+		'html',
+		'e.g. <h1>Hello</h1>',
+		'The document, with its styles, images and fonts inside it. Nothing is fetched from other addresses, and scripts are not run.',
+		['createAccessiblePdf', 'createInvoice', 'createPdf'],
+	),
+	...source(
+		'XML',
+		'xml',
+		'e.g. <rsm:CrossIndustryInvoice>...</rsm:CrossIndustryInvoice>',
+		'The invoice as a Cross Industry Invoice. It is put into the PDF as it is, and not checked.',
+		['createInvoice'],
+	),
+	{
+		displayName: 'Profile',
+		name: 'profile',
+		type: 'options',
+		options: [
+			{ name: 'Basic', value: 'basic' },
+			{ name: 'Basic WL', value: 'basic-wl' },
+			{ name: 'EN 16931', value: 'en16931', description: 'The European standard for invoices' },
+			{ name: 'Extended', value: 'extended' },
+			{ name: 'Minimum', value: 'minimum' },
+			{ name: 'XRechnung', value: 'xrechnung', description: 'For the public sector in Germany' },
+		],
+		default: 'en16931',
+		description: 'The profile the XML is written in',
+		displayOptions: { show: { operation: ['createInvoice'] } },
+	},
+	{
+		displayName: 'Format',
+		name: 'format',
+		type: 'options',
+		options: [
+			{ name: 'PDF 1.4', value: 'version=1.4' },
+			{ name: 'PDF 1.5', value: 'version=1.5' },
+			{ name: 'PDF 1.6', value: 'version=1.6' },
+			{
+				name: 'PDF 1.7',
+				value: 'version=1.7',
+				description: 'An ordinary PDF, which every reader opens',
+			},
+			{ name: 'PDF 2.0', value: 'version=2.0' },
+			{ name: 'PDF/A-1a', value: 'variant=a-1a' },
+			{ name: 'PDF/A-1b', value: 'variant=a-1b' },
+			{ name: 'PDF/A-2a', value: 'variant=a-2a' },
+			{
+				name: 'PDF/A-2b',
+				value: 'variant=a-2b',
+				description: 'For archives, when you are not told which',
+			},
+			{ name: 'PDF/A-2u', value: 'variant=a-2u' },
+			{ name: 'PDF/A-3a', value: 'variant=a-3a' },
+			{ name: 'PDF/A-3b', value: 'variant=a-3b' },
+			{ name: 'PDF/A-3u', value: 'variant=a-3u' },
+			{ name: 'PDF/A-4', value: 'variant=a-4' },
+			{ name: 'PDF/A-4e', value: 'variant=a-4e' },
+			{ name: 'PDF/A-4f', value: 'variant=a-4f' },
+		],
+		default: 'version=1.7',
+		description: 'The kind of PDF to make',
+		displayOptions: { show: { operation: ['createPdf'] } },
+	},
+	{
+		displayName: 'Standard',
+		name: 'standard',
+		type: 'options',
+		options: [
+			{ name: 'PDF/UA-1', value: 'ua-1', description: 'When you are not told which' },
+			{ name: 'PDF/UA-2', value: 'ua-2', description: 'For PDF 2.0' },
+		],
+		default: 'ua-1',
+		description: 'The standard for accessibility to follow',
+		displayOptions: { show: { operation: ['createAccessiblePdf'] } },
+	},
+	{
+		displayName: 'Stop If Not Accessible',
+		name: 'strict',
+		type: 'boolean',
+		default: false,
+		description:
+			'Whether to stop, and make no PDF, when the HTML lacks something that PDF/UA requires, such as an alt text',
+		displayOptions: { show: { operation: ['createAccessiblePdf'] } },
+	},
+	{
+		displayName: 'Put Output File in Field',
+		name: 'binaryPropertyName',
+		type: 'string',
+		required: true,
+		default: 'data',
+		hint: 'The name of the output field to put the PDF in',
+		description: 'The name of the binary field of the output item that gets the PDF',
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		options: [
+			{
+				displayName: 'File Name',
+				name: 'fileName',
+				type: 'string',
+				default: 'document.pdf',
+				description: 'The name of the PDF file',
+			},
+		],
+	},
+];
