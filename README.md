@@ -13,6 +13,9 @@ workflows to make ordinary PDFs, PDF/A for archives, accessible PDF/UA, and Fact
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n documentation,
 and enter `n8n-nodes-steadyprint` as the name of the package.
 
+Until n8n has verified the package, n8n 3 installs it only when the environment variable
+`N8N_UNVERIFIED_PACKAGES_ENABLED` is `true`.
+
 ## Operations
 
 - **Create PDF**: turn HTML into an ordinary PDF, version 1.4 to 2.0, or into PDF/A for archives.
