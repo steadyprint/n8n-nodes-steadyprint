@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-steadyprint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for Steadyprint: HTML to PDF, PDF/A, accessible PDF/UA, and Factur-X, ZUGFeRD and XRechnung e-invoices",
   "keywords": [
     "n8n-community-node-package",
