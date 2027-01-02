@@ -6,7 +6,7 @@ workflows to make ordinary PDFs, PDF/A for archives, accessible PDF/UA, and Fact
 [n8n](https://n8n.io/) is a workflow automation platform.
 
 [Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Usage](#usage) ·
-[Example workflow](#example-workflow) · [Compatibility](#compatibility) · [Resources](#resources)
+[With an AI agent](#with-an-ai-agent) · [Example workflow](#example-workflow) · [Compatibility](#compatibility) · [Resources](#resources)
 
 ## Installation
 
@@ -51,6 +51,21 @@ n8n tests the key when you save it. The test does not use a render of your plan.
   Turn on **Stop If Not Accessible** to get no PDF for a document that would be `failed`.
 - When the service is full, the node sends the document again, twice. For many documents at a time, also turn on **Retry On
   Fail** in the settings of the node.
+
+## With an AI agent
+
+There are two ways.
+
+**Steadyprint after the agent**, when you want the file. The agent writes the HTML, and the next node makes the PDF:
+
+1. In the **AI Agent** node, add the option **System Message**: `Answer with one complete HTML document and nothing else: no
+   explanation and no code fences.`
+2. Add Steadyprint after it, and set **HTML** to the expression `{{ $json.output }}`.
+
+The PDF is then in the output of the Steadyprint node, for you to open or to send on.
+
+**Steadyprint as a tool of the agent**, when the agent is to decide whether to make a PDF. Let the model fill in **HTML**. The agent is
+told the name and the size of the file, but n8n does not show a file that a tool made, and does not give it to the next node.
 
 ## Example workflow
 
